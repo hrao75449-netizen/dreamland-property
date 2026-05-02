@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dreamland Property Advisor - Multan</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Noto+Nastaliq+Urdu:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --dark-orange: #C45C00;
+    --mid-orange: #E07B2A;
+    --light-orange: #F5A857;
+    --pale-orange: #FDE8CB;
+    --green: #2D7A4F;
+    --green-light: #3DAD6E;
+    --green-pale: #D4F0E2;
+    --bg: #0F0A04;
+    --bg2: #1A1005;
+    --card-bg: #1E1408;
+    --text: #F5EDD8;
+    --text-muted: #C4AC88;
+    --border: rgba(196,92,0,0.3);
+    --gold: #D4A853;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: sticky; top:0; z-index:100;
+    background: rgba(15,10,4,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 72px;
+  }
+
+  .logo-wrap {
+    display: flex; align-items: center; gap: 14px;
+  }
+
+  .logo-icon {
+    width: 54px; height: 54px;
+    position: relative; flex-shrink:0;
+  }
+
+  .logo-icon svg { width:100%; height:100%; }
+
+  .logo-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-weight: 900;
+    background: linear-gradient(135deg, var(--light-orange), var(--dark-orange));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    line-height:1.2;
+    letter-spacing: 0.02em;
+  }
+
+  .logo-text p {
+    font-size: 0.62rem; color: var(--green-light);
+    letter-spacing: 0.12em; text-transform: uppercase;
+  }
+
+  nav { display:flex; gap: 1.8rem; }
+  nav a {
+    color: var(--text-muted); text-decoration:none;
+    font-size: 0.82rem; font-weight:500; letter-spacing:0.05em;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--light-orange); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 88vh;
+    display:flex; align-items:center; justify-content:center;
+    position:relative; overflow:hidden;
+    padding: 4rem 2rem;
+    text-align:center;
+  }
+
+  .hero-bg {
+    position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 40%, rgba(196,92,0,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 40% at 80% 70%, rgba(45,122,79,0.12) 0%, transparent 60%),
+      linear-gradient(180deg, #0F0A04 0%, #1A1005 100%);
+  }
+
+  .hero-grid {
+    position:absolute; inset:0; opacity:0.07;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-content { position:relative; max-width:800px; }
+
+  .hero-badge {
+    display:inline-block;
+    background: linear-gradient(135deg, var(--green), var(--green-light));
+    color:#fff; font-size:0.7rem; font-weight:600;
+    padding: 5px 18px; border-radius:20px;
+    letter-spacing:0.12em; text-transform:uppercase;
+    margin-bottom:1.5rem;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 7vw, 4.5rem);
+    font-weight:900; line-height:1.1;
+    background: linear-gradient(135deg, #fff 0%, var(--light-orange) 50%, var(--dark-orange) 100%);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    margin-bottom: 0.6rem;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .hero-urdu {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: 1.5rem; color: var(--gold);
+    direction: rtl; margin-bottom: 1.4rem;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero p {
+    font-size:1rem; color: var(--text-muted); line-height:1.7;
+    margin-bottom:2rem;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .hero-btns {
+    display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--dark-orange), var(--mid-orange));
+    color:#fff; padding: 14px 32px; border-radius:8px;
+    font-weight:600; font-size:0.9rem; border:none; cursor:pointer;
+    text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(196,92,0,0.35);
+  }
+  .btn-primary:hover { transform:translateY(-2px); box-shadow: 0 8px 28px rgba(196,92,0,0.5); }
+
+  .btn-whatsapp {
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    color:#fff; padding: 14px 32px; border-radius:8px;
+    font-weight:600; font-size:0.9rem; border:none; cursor:pointer;
+    text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.3);
+  }
+  .btn-whatsapp:hover { transform:translateY(-2px); box-shadow: 0 8px 28px rgba(37,211,102,0.45); }
+
+  /* ── NOTE BANNER ── */
+  .note-banner {
+    background: linear-gradient(135deg, var(--green), #1a5c38);
+    padding: 1.1rem 2rem; text-align:center;
+    font-size:0.9rem; color:#fff;
+    border-top: 2px solid var(--green-light);
+    border-bottom: 2px solid var(--green-light);
+  }
+
+  .note-banner strong { color: var(--pale-orange); }
+
+  /* ── SECTION WRAPPER ── */
+  .section { padding: 5rem 2rem; max-width: 1200px; margin: 0 auto; }
+  .section-title {
+    text-align:center; margin-bottom: 3rem;
+  }
+  .section-title h3 {
+    font-family:'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight:900;
+    background: linear-gradient(135deg, var(--light-orange), var(--dark-orange));
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    margin-bottom:0.4rem;
+  }
+  .section-title p { color: var(--text-muted); font-size:0.9rem; }
+  .section-title .urdu-sub {
+    font-family:'Noto Nastaliq Urdu', serif;
+    color: var(--gold); font-size:1.1rem; direction:rtl;
+    margin-top:4px;
+  }
+
+  /* ── PRICE TABLE ── */
+  .price-grid {
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .price-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius:14px; padding: 1.6rem;
+    position:relative; overflow:hidden;
+    transition: transform 0.25s, border-color 0.25s;
+  }
+  .price-card::before {
+    content:'';
+    position:absolute; top:0; left:0; right:0; height:3px;
+    background: linear-gradient(90deg, var(--dark-orange), var(--light-orange));
+  }
+  .price-card:hover { transform:translateY(-4px); border-color: var(--mid-orange); }
+
+  .price-card .size {
+    font-family:'Playfair Display', serif;
+    font-size:1.5rem; font-weight:700; color: var(--light-orange);
+  }
+  .price-card .size-urdu {
+    font-family:'Noto Nastaliq Urdu', serif;
+    color: var(--text-muted); font-size:0.95rem; direction:rtl;
+  }
+  .price-card .price-val {
+    font-size:1.6rem; font-weight:700; color: var(--green-light);
+    margin: 0.6rem 0 0.2rem;
+  }
+  .price-card .price-note { color: var(--text-muted); font-size:0.75rem; }
+
+  /* editable field */
+  .editable {
+    background: rgba(196,92,0,0.1);
+    border: 1px dashed var(--mid-orange);
+    border-radius:6px; padding: 4px 10px;
+    color: var(--green-light);
+    font-weight:700; font-size:1.4rem;
+    min-width:80px; display:inline-block;
+    cursor:text; outline:none;
+    transition: background 0.2s;
+  }
+  .editable:focus { background: rgba(196,92,0,0.2); border-style:solid; }
+  .editable:empty::before { content:'Add Price'; color: var(--text-muted); font-size:0.85rem; font-weight:400; }
+
+  /* ── PROPERTIES ── */
+  .prop-grid {
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap:1.4rem;
+  }
+
+  .prop-card {
+    background: var(--card-bg);
+    border:1px solid var(--border);
+    border-radius:16px; overflow:hidden;
+    transition: transform 0.25s, border-color 0.25s;
+    position:relative;
+  }
+  .prop-card:hover { transform:translateY(-5px); border-color: var(--green-light); }
+
+  .prop-card-header {
+    background: linear-gradient(135deg, rgba(196,92,0,0.3), rgba(45,122,79,0.2));
+    padding:1.2rem 1.4rem;
+    display:flex; justify-content:space-between; align-items:center;
+    border-bottom:1px solid var(--border);
+  }
+
+  .prop-type {
+    font-size:0.7rem; font-weight:600; letter-spacing:0.1em;
+    text-transform:uppercase;
+    background: linear-gradient(135deg, var(--dark-orange), var(--mid-orange));
+    color:#fff; padding: 4px 12px; border-radius:20px;
+  }
+
+  .prop-status-available { color: var(--green-light); font-size:0.78rem; font-weight:600; }
+  .prop-status-sold { color:#ff6b6b; font-size:0.78rem; font-weight:600; }
+
+  .prop-body { padding:1.4rem; }
+  .prop-body h4 {
+    font-family:'Playfair Display', serif;
+    font-size:1.1rem; color: var(--text);
+    margin-bottom:0.3rem;
+  }
+  .prop-body .prop-loc {
+    font-size:0.78rem; color: var(--text-muted);
+    margin-bottom:0.8rem; display:flex; align-items:center; gap:5px;
+  }
+  .prop-details {
+    display:grid; grid-template-columns:1fr 1fr;
+    gap:0.5rem; margin-bottom:1rem;
+  }
+  .prop-detail {
+    background: rgba(255,255,255,0.04);
+    border-radius:6px; padding:6px 10px;
+    font-size:0.76rem; color: var(--text-muted);
+  }
+  .prop-detail strong { display:block; color: var(--light-orange); font-size:0.85rem; }
+
+  .prop-price {
+    font-family:'Playfair Display', serif;
+    font-size:1.4rem; font-weight:700; color: var(--green-light);
+    border-top:1px solid var(--border); padding-top:0.8rem;
+    margin-top:0.4rem;
+  }
+
+  .prop-note {
+    font-size:0.75rem; color: var(--gold); margin-top:4px;
+    font-family:'Noto Nastaliq Urdu', serif; direction:rtl;
+  }
+
+  .prop-actions {
+    padding:0 1.4rem 1.4rem;
+    display:flex; gap:0.6rem;
+  }
+  .btn-sm {
+    flex:1; padding:9px; border-radius:8px;
+    font-size:0.78rem; font-weight:600; cursor:pointer;
+    border:none; text-decoration:none; text-align:center;
+    transition: opacity 0.2s;
+  }
+  .btn-sm:hover { opacity:0.85; }
+  .btn-sm-orange { background: linear-gradient(135deg, var(--dark-orange), var(--mid-orange)); color:#fff; }
+  .btn-sm-green { background: linear-gradient(135deg, #25D366, #128C7E); color:#fff; }
+
+  /* ADD PROPERTY FORM */
+  .add-prop-section {
+    background: var(--bg2);
+    border-top:1px solid var(--border);
+    padding: 5rem 2rem;
+  }
+  .add-form {
+    max-width:700px; margin:0 auto;
+    background: var(--card-bg);
+    border:1px solid var(--border);
+    border-radius:20px; padding:2.5rem;
+  }
+  .form-grid {
+    display:grid; grid-template-columns:1fr 1fr;
+    gap:1rem; margin-bottom:1rem;
+  }
+  .form-group { display:flex; flex-direction:column; gap:6px; }
+  .form-group.full { grid-column:1/-1; }
+  label {
+    font-size:0.78rem; font-weight:600; color: var(--text-muted);
+    letter-spacing:0.05em; text-transform:uppercase;
+  }
+  label .lbl-urdu { font-family:'Noto Nastaliq Urdu', serif; direction:rtl; font-size:0.85rem; text-transform:none; letter-spacing:0; }
+  input, select, textarea {
+    background: rgba(255,255,255,0.05);
+    border:1px solid var(--border);
+    border-radius:8px; padding:10px 14px;
+    color: var(--text); font-family:'Poppins', sans-serif;
+    font-size:0.88rem;
+    outline:none; transition:border 0.2s;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--mid-orange); }
+  textarea { resize:vertical; min-height:80px; }
+  select option { background: #1a1005; }
+  .btn-add {
+    width:100%;
+    background: linear-gradient(135deg, var(--dark-orange), var(--mid-orange));
+    color:#fff; padding:14px; border-radius:10px;
+    font-size:1rem; font-weight:700; border:none; cursor:pointer;
+    margin-top:1rem; transition: box-shadow 0.2s, transform 0.2s;
+    box-shadow: 0 4px 20px rgba(196,92,0,0.3);
+  }
+  .btn-add:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(196,92,0,0.5); }
+
+  /* ── CONTACT ── */
+  .contact-wrap {
+    max-width:900px; margin:0 auto;
+    display:grid; grid-template-columns:1fr 1fr;
+    gap:2rem;
+  }
+  .contact-card {
+    background: var(--card-bg);
+    border:1px solid var(--border);
+    border-radius:16px; padding:2rem;
+    text-align:center;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .contact-card:hover { border-color: var(--mid-orange); transform:translateY(-3px); }
+  .contact-card .avatar {
+    width:72px; height:72px; border-radius:50%;
+    background: linear-gradient(135deg, var(--dark-orange), var(--green));
+    display:flex; align-items:center; justify-content:center;
+    font-size:2rem; margin:0 auto 1rem;
+    border:2px solid var(--border);
+  }
+  .contact-card h4 {
+    font-family:'Playfair Display', serif;
+    font-size:1.2rem; color: var(--light-orange);
+    margin-bottom:0.2rem;
+  }
+  .contact-card .role {
+    font-size:0.75rem; color: var(--text-muted);
+    letter-spacing:0.08em; text-transform:uppercase;
+    margin-bottom:1.2rem;
+  }
+  .contact-card .phone-placeholder {
+    background: rgba(196,92,0,0.1);
+    border:1px dashed var(--mid-orange);
+    border-radius:8px; padding:10px 16px;
+    color: var(--text-muted); font-size:0.85rem;
+    margin-bottom:0.8rem; cursor:text;
+    outline:none; display:block; text-align:center;
+  }
+  .contact-card .phone-placeholder:focus { color: var(--text); border-style:solid; }
+
+  .wa-btn {
+    display:inline-flex; align-items:center; gap:8px;
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    color:#fff; padding:10px 24px; border-radius:8px;
+    font-size:0.85rem; font-weight:600; text-decoration:none;
+    transition: opacity 0.2s;
+  }
+  .wa-btn:hover { opacity:0.85; }
+
+  /* ── LOCATION ── */
+  .loc-box {
+    max-width:700px; margin:0 auto;
+    background: var(--card-bg);
+    border:1px solid var(--border);
+    border-radius:16px; padding:2rem;
+    text-align:center;
+  }
+  .loc-box .loc-icon { font-size:3rem; margin-bottom:1rem; }
+  .loc-box h4 { font-family:'Playfair Display', serif; font-size:1.3rem; color: var(--light-orange); margin-bottom:0.5rem; }
+  .loc-box p { color: var(--text-muted); font-size:0.9rem; line-height:1.7; }
+  .loc-box .urdu-addr { font-family:'Noto Nastaliq Urdu', serif; direction:rtl; color: var(--gold); font-size:1.05rem; margin-top:0.5rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #080502;
+    border-top:1px solid var(--border);
+    padding:2rem;
+    text-align:center;
+    color: var(--text-muted);
+    font-size:0.8rem;
+  }
+  footer strong { color: var(--light-orange); }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height:1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 0;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(24px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:700px){
+    nav { display:none; }
+    .form-grid { grid-template-columns:1fr; }
+    .contact-wrap { grid-template-columns:1fr; }
+    .hero h2 { font-size:2rem; }
+  }
+
+  /* ── TOAST ── */
+  #toast {
+    position:fixed; bottom:2rem; right:2rem;
+    background: var(--green); color:#fff;
+    padding:12px 24px; border-radius:10px;
+    font-size:0.88rem; font-weight:600;
+    opacity:0; pointer-events:none;
+    transform:translateY(12px);
+    transition: opacity 0.3s, transform 0.3s;
+    z-index:999;
+  }
+  #toast.show { opacity:1; transform:translateY(0); }
+
+  /* tag */
+  .tag {
+    display:inline-block; font-size:0.68rem; font-weight:600;
+    padding:3px 10px; border-radius:20px; letter-spacing:0.08em;
+    text-transform:uppercase;
+  }
+  .tag-orange { background:rgba(196,92,0,0.25); color: var(--light-orange); border:1px solid rgba(196,92,0,0.4); }
+  .tag-green { background:rgba(45,122,79,0.25); color: var(--green-light); border:1px solid rgba(45,122,79,0.4); }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo-wrap">
+    <div class="logo-icon">
+      <svg viewBox="0 0 54 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- House body -->
+        <rect x="9" y="26" width="36" height="22" rx="2" fill="#C45C00"/>
+        <!-- Roof -->
+        <polygon points="5,28 27,8 49,28" fill="#E07B2A"/>
+        <!-- Door -->
+        <rect x="20" y="34" width="14" height="14" rx="2" fill="#1a1005"/>
+        <circle cx="31" cy="42" r="1.5" fill="#E07B2A"/>
+        <!-- Windows -->
+        <rect x="11" y="30" width="8" height="8" rx="1" fill="#FDE8CB" opacity="0.5"/>
+        <rect x="35" y="30" width="8" height="8" rx="1" fill="#FDE8CB" opacity="0.5"/>
+        <!-- Road -->
+        <rect x="0" y="48" width="54" height="6" rx="0" fill="#2D7A4F"/>
+        <rect x="20" y="50" width="5" height="2" rx="1" fill="#F5A857"/>
+        <rect x="29" y="50" width="5" height="2" rx="1" fill="#F5A857"/>
+        <!-- Chimney -->
+        <rect x="33" y="14" width="5" height="8" rx="1" fill="#9e4800"/>
+        <!-- Smoke circles -->
+        <circle cx="35" cy="11" r="2.5" fill="none" stroke="#F5A857" stroke-width="1.2" opacity="0.7"/>
+        <circle cx="37" cy="7" r="1.8" fill="none" stroke="#F5A857" stroke-width="1" opacity="0.4"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      <h1>Dreamland Property Advisor</h1>
+      <p>Khudadad Colony, Multan • Est. 2024</p>
+    </div>
+  </div>
+  <nav>
+    <a href="#prices">Prices</a>
+    <a href="#properties">Properties</a>
+    <a href="#contact">Contact</a>
+    <a href="#location">Location</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🏠 Trusted Property Advisor — Multan</div>
+    <h2>Dreamland Property Advisor</h2>
+    <div class="hero-urdu">آپ کا خواب، ہماری ذمہ داری</div>
+    <p>
+      Multan ka sabse <strong>bharosa mand</strong> property dealer.<br>
+      Ghar khareedna ho ya bechna — hum hain aap ke saath. ہم آپ کی ہر ضرورت کا خیال رکھتے ہیں۔
+    </p>
+    <div class="hero-btns">
+      <a href="#properties" class="btn-primary">🏡 Properties Dekhen</a>
+      <a href="https://wa.me/YOURNUMBERHERE" target="_blank" class="btn-whatsapp">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp Karen
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- NOTE BANNER -->
+<div class="note-banner">
+  💡 <strong>Note:</strong> Property mein invest karna ek secure future ki guarantee hai — Multan mein prices tezi se barh rahi hain!
+  <span style="font-family:'Noto Nastaliq Urdu',serif; direction:rtl; display:inline-block; margin-right:8px;">ابھی بہترین موقع ہے — دیر مت کریں!</span>
+</div>
+
+<!-- PRICE LIST SECTION -->
+<div class="divider"></div>
+<div id="prices">
+  <div class="section">
+    <div class="section-title">
+      <h3>Current Property Prices</h3>
+      <p>Updated prices — aap khud edit kar sakte hain ✏️</p>
+      <div class="urdu-sub">موجودہ قیمتیں — خود اپ ڈیٹ کریں</div>
+    </div>
+
+    <div class="price-grid">
+
+      <div class="price-card">
+        <div class="size">1 Marla</div>
+        <div class="size-urdu">۱ مرلہ</div>
+        <div class="price-val">Rs. <span class="editable" contenteditable="true" title="Click to edit price"></span></div>
+        <div class="price-note">Residential Plot / رہائشی پلاٹ</div>
+      </div>
+
+      <div class="price-card">
+        <div class="size">2 Marla</div>
+        <div class="size-urdu">۲ مرلہ</div>
+        <div class="price-val">Rs. <span class="editable" contenteditable="true" title="Click to edit price"></span></div>
+        <div class="price-note">Residential Plot / رہائشی پلاٹ</div>
+      </div>
+
+      <div class="price-card">
+        <div class="size">3 Marla</div>
+        <div class="size-urdu">۳ مرلہ</div>
+        <div class="price-val">Rs. <span class="editable" contenteditable="true" title="Click to edit price"></span></div>
+        <div class="price-note">Residential Plot / رہائشی پلاٹ</div>
+      </div>
+
+      <div class="price-card">
+        <div class="size">5 Marla</div>
+        <div class="size-urdu">۵ مرلہ</div>
+        <div class="price-val">Rs. <span class="editable" contenteditable="true" title="Click to edit price"></span></div>
+        <div class="price-note">Residential Plot / رہائشی پلاٹ</div>
+      </div>
+
+      <div class="price-card">
+        <div class="size">7 Marla</div>
+        <div class="size-urdu">۷ مرلہ</div>
+        <div class="price-val">Rs. <span class="editable" contenteditable="true" title="Click to edit price"></span></div>
+        <div class="price-note">Residential / Commercial</div>
+      </div>
+
+      <div class="price-card">
+        <div class="size">10 Marla</div>
+        <div class="size-urdu">۱۰ مرلہ</div>
+        <div class="price-val">Rs. <span class="editable" contenteditable="true" title="Click to edit price"></span></div>
+        <div class="price-note">Residential / Commercial</div>
+      </div>
+
+      <div class="price-card">
+        <div class="size">1 Kanal</div>
+        <div class="size-urdu">۱ کنال</div>
+        <div class="price-val">Rs. <span class="editable" contenteditable="true" title="Click to edit price"></span></div>
+        <div class="price-note">Residential / Commercial</div>
+      </div>
+
+      <div class="price-card">
+        <div class="size">Commercial</div>
+        <div class="size-urdu">تجارتی پلاٹ</div>
+        <div class="price-val">Rs. <span class="editable" contenteditable="true" title="Click to edit price"></span></div>
+        <div class="price-note">Commercial Plot / Shop</div>
+      </div>
+
+    </div>
+
+    <p style="text-align:center; color:var(--text-muted); font-size:0.78rem; margin-top:1.5rem;">
+      ✏️ Price field pe click karke directly edit karein — Urdu mein bhi likh sakte hain
+    </p>
+  </div>
+</div>
+
+<!-- PROPERTIES FOR SALE -->
+<div class="divider"></div>
+<div id="properties" style="background: var(--bg2); padding:1px 0;">
+  <div class="section">
+    <div class="section-title">
+      <h3>Properties For Sale</h3>
+      <p>Hamare paas available properties — ab bhi bikti hain!</p>
+      <div class="urdu-sub">فروخت کے لیے دستیاب پراپرٹیز</div>
+    </div>
+
+    <div class="prop-grid" id="propGrid">
+      <!-- Sample Card 1 -->
+      <div class="prop-card">
+        <div class="prop-card-header">
+          <span class="prop-type">House / Ghar</span>
+          <span class="prop-status-available">✅ Available</span>
+        </div>
+        <div class="prop-body">
+          <h4>Sample Property — Aap Detail Add Karen</h4>
+          <div class="prop-loc">📍 Ward No 6, Khudadad Colony, Multan</div>
+          <div class="prop-details">
+            <div class="prop-detail"><strong>Size</strong> — Marla</div>
+            <div class="prop-detail"><strong>Type</strong> House</div>
+            <div class="prop-detail"><strong>Rooms</strong> —</div>
+            <div class="prop-detail"><strong>Floor</strong> Ground</div>
+          </div>
+          <div class="prop-price">Rs. ___________</div>
+          <div class="prop-note">یہ صرف نمونہ ہے — اصل پراپرٹی آپ خود شامل کریں</div>
+        </div>
+        <div class="prop-actions">
+          <a href="https://wa.me/YOURNUMBERHERE" class="btn-sm btn-sm-green" target="_blank">💬 WhatsApp</a>
+          <a href="tel:YOURNUMBERHERE" class="btn-sm btn-sm-orange">📞 Call Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADD PROPERTY FORM -->
+<div class="add-prop-section">
+  <div class="section" style="padding-top:0; padding-bottom:0;">
+    <div class="section-title">
+      <h3>➕ Property Add Karen</h3>
+      <p>Nayi property list karne ke liye form bharein</p>
+      <div class="urdu-sub">نئی پراپرٹی شامل کریں</div>
+    </div>
+    <div class="add-form">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Property Title <span class="lbl-urdu">/ عنوان</span></label>
+          <input type="text" id="pTitle" placeholder="e.g. 5 Marla House for Sale">
+        </div>
+        <div class="form-group">
+          <label>Type <span class="lbl-urdu">/ قسم</span></label>
+          <select id="pType">
+            <option value="House / Ghar">House / Ghar</option>
+            <option value="Plot / Zameen">Plot / Zameen</option>
+            <option value="Commercial / Dukaan">Commercial / Dukaan</option>
+            <option value="Flat / Apartment">Flat / Apartment</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Size <span class="lbl-urdu">/ رقبہ</span></label>
+          <input type="text" id="pSize" placeholder="e.g. 5 Marla">
+        </div>
+        <div class="form-group">
+          <label>Price <span class="lbl-urdu">/ قیمت</span></label>
+          <input type="text" id="pPrice" placeholder="e.g. 45 Lakh">
+        </div>
+        <div class="form-group">
+          <label>Rooms <span class="lbl-urdu">/ کمرے</span></label>
+          <input type="text" id="pRooms" placeholder="e.g. 3 Bedrooms">
+        </div>
+        <div class="form-group">
+          <label>Floor <span class="lbl-urdu">/ منزل</span></label>
+          <select id="pFloor">
+            <option>Ground Floor</option>
+            <option>1st Floor</option>
+            <option>2nd Floor</option>
+            <option>Double Story</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label>Location <span class="lbl-urdu">/ مقام</span></label>
+          <input type="text" id="pLoc" placeholder="e.g. Ward No 6, Khudadad Colony, Multan" value="Ward No 6, Khudadad Colony, Multan">
+        </div>
+        <div class="form-group full">
+          <label>Extra Details / Urdu Note <span class="lbl-urdu">/ اضافی تفصیل</span></label>
+          <textarea id="pNote" placeholder="Koi bhi khaas baat likhen... مثلاً: کارنر پلاٹ، قیمت قابل بحث"></textarea>
+        </div>
+        <div class="form-group">
+          <label>WhatsApp Number</label>
+          <input type="text" id="pWa" placeholder="+92 300 0000000">
+        </div>
+        <div class="form-group">
+          <label>Status <span class="lbl-urdu">/ حیثیت</span></label>
+          <select id="pStatus">
+            <option value="available">✅ Available</option>
+            <option value="sold">🔴 Sold</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn-add" onclick="addProperty()">🏠 Property Add Karen / پراپرٹی شامل کریں</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="divider"></div>
+<div id="contact">
+  <div class="section">
+    <div class="section-title">
+      <h3>Contact Us</h3>
+      <p>Hamare experts se rabta karen</p>
+      <div class="urdu-sub">ہم سے رابطہ کریں</div>
+    </div>
+    <div class="contact-wrap">
+
+      <div class="contact-card">
+        <div class="avatar">👨‍💼</div>
+        <h4>Muhammad Munawer</h4>
+        <div class="role">Owner / مالک</div>
+        <div
+          class="phone-placeholder"
+          contenteditable="true"
+          data-placeholder="Phone Number Yahan Add Karen"
+          style="font-family:'Poppins',sans-serif;"
+        >Phone Number Yahan Add Karen</div>
+        <a href="https://wa.me/OWNERNUMBERHERE" target="_blank" class="wa-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp Karen
+        </a>
+      </div>
+
+      <div class="contact-card">
+        <div class="avatar">👨‍💼</div>
+        <h4>Rao Noman</h4>
+        <div class="role">Son / Manager</div>
+        <div
+          class="phone-placeholder"
+          contenteditable="true"
+          data-placeholder="Phone Number Yahan Add Karen"
+          style="font-family:'Poppins',sans-serif;"
+        >Phone Number Yahan Add Karen</div>
+        <a href="https://wa.me/RAONOMANHERE" target="_blank" class="wa-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp Karen
+        </a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- LOCATION -->
+<div class="divider"></div>
+<div id="location" style="background: var(--bg2); padding:1px 0;">
+  <div class="section">
+    <div class="section-title">
+      <h3>Hamare Paas Aayen</h3>
+      <p>Our Shop Location</p>
+      <div class="urdu-sub">ہماری دکان کا پتہ</div>
+    </div>
+    <div class="loc-box">
+      <div class="loc-icon">📍</div>
+      <h4>Dreamland Property Advisor</h4>
+      <p>Ward No 6, Khudadad Colony<br>Sher Shah Road, Multan</p>
+      <div class="urdu-addr">وارڈ نمبر ۸، خدا داد کالونی، شیر شاہ روڈ، ملتان</div>
+      <br>
+      <a href="https://maps.google.com/?q=Khudadad+Colony+Multan" target="_blank" class="btn-primary" style="display:inline-flex; margin-top:0.5rem; text-decoration:none;">
+        🗺️ Google Maps par Dekhen
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Dreamland Property Advisor</strong> — Ward No 6, Khudadad Colony, Sher Shah Road, Multan<br>
+  Owner: Muhammad Munawer | Manager: Rao Noman<br>
+  <span style="font-family:'Noto Nastaliq Urdu',serif; direction:rtl; display:block; margin-top:4px;">ڈریم لینڈ پراپرٹی ایڈوائزر — آپ کا بھروسہ مند ساتھی</span>
+</footer>
+
+<!-- TOAST -->
+<div id="toast">✅ Property successfully add ho gayi!</div>
+
+<script>
+  // ── ADD PROPERTY ──
+  function addProperty() {
+    const title  = document.getElementById('pTitle').value.trim();
+    const type   = document.getElementById('pType').value;
+    const size   = document.getElementById('pSize').value.trim();
+    const price  = document.getElementById('pPrice').value.trim();
+    const rooms  = document.getElementById('pRooms').value.trim();
+    const floor  = document.getElementById('pFloor').value;
+    const loc    = document.getElementById('pLoc').value.trim();
+    const note   = document.getElementById('pNote').value.trim();
+    const wa     = document.getElementById('pWa').value.trim();
+    const status = document.getElementById('pStatus').value;
+
+    if (!title || !price) {
+      alert('Please fill Title and Price at least!');
+      return;
+    }
+
+    const statusHtml = status === 'available'
+      ? '<span class="prop-status-available">✅ Available</span>'
+      : '<span class="prop-status-sold">🔴 Sold</span>';
+
+    const waLink = wa ? wa.replace(/\s/g,'').replace('+','') : 'YOURNUMBERHERE';
+
+    const card = document.createElement('div');
+    card.className = 'prop-card';
+    card.innerHTML = `
+      <div class="prop-card-header">
+        <span class="prop-type">${type}</span>
+        ${statusHtml}
+      </div>
+      <div class="prop-body">
+        <h4>${title}</h4>
+        <div class="prop-loc">📍 ${loc || 'Khudadad Colony, Multan'}</div>
+        <div class="prop-details">
+          <div class="prop-detail"><strong>Size</strong> ${size || '—'}</div>
+          <div class="prop-detail"><strong>Type</strong> ${type.split('/')[0]}</div>
+          <div class="prop-detail"><strong>Rooms</strong> ${rooms || '—'}</div>
+          <div class="prop-detail"><strong>Floor</strong> ${floor}</div>
+        </div>
+        <div class="prop-price">Rs. ${price}</div>
+        ${note ? `<div class="prop-note">${note}</div>` : ''}
+      </div>
+      <div class="prop-actions">
+        <a href="https://wa.me/${waLink}" class="btn-sm btn-sm-green" target="_blank">💬 WhatsApp</a>
+        <a href="tel:${wa}" class="btn-sm btn-sm-orange">📞 Call Now</a>
+      </div>
+    `;
+
+    document.getElementById('propGrid').prepend(card);
+
+    // clear fields
+    ['pTitle','pSize','pPrice','pRooms','pLoc','pNote','pWa'].forEach(id => {
+      document.getElementById(id).value = '';
+    });
+    document.getElementById('pLoc').value = 'Ward No 6, Khudadad Colony, Multan';
+
+    showToast();
+    document.getElementById('propGrid').scrollIntoView({ behavior:'smooth', block:'start' });
+  }
+
+  function showToast() {
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  // ── Save prices to localStorage ──
+  document.querySelectorAll('.editable').forEach((el, i) => {
+    const key = 'price_' + i;
+    const saved = localStorage.getItem(key);
+    if (saved) el.textContent = saved;
+    el.addEventListener('input', () => localStorage.setItem(key, el.textContent));
+  });
+</script>
+</body>
+</html>
